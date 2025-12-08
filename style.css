@@ -1,0 +1,84 @@
+/* 1. Reset Dasar untuk Ketinggian Penuh */
+html,
+body {
+  /* PENTING: Aktifkan kembali height: 100% untuk dasar vertikal */
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Penengahan Konten Secara KESELURUHAN */
+.container-induk {
+  display: flex;
+  /* Atur agar item menumpuk: Judul di atas, Kartu di bawah */
+  flex-direction: column;
+  /* Tengahkan secara Horisontal */
+  justify-content: center;
+  /* Tengahkan item (judul, wrapper kartu) secara Vertikal */
+  align-items: center;
+  /* Menggunakan 100vh lebih disarankan di sini */
+  height: 100vh;
+}
+
+/* 3. Penataan Kumpulan Kartu */
+.card-wrapper {
+  display: flex;
+  /* Atur agar kartu berjejer horizontal di dalam wrapper */
+  flex-direction: row;
+  /* Tengahkan kartu-kartu di dalam wrapper (jika ada ruang kosong) */
+  justify-content: center;
+  /* Memberi jarak agar tidak menempel ke judul */
+  margin-top: 20px;
+}
+
+/* 4. Styling Tombol */
+button {
+  background-color: red;
+  color: white;
+  text-decoration: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  /* Penting: Set display ke block agar tombol mengisi lebar card */
+  display: block;
+  width: 100%;
+  box-sizing: border-box; /* Agar padding/border tidak menambah lebar */
+  border: none; /* Hilangkan border default */
+}
+
+/* 5. Styling Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px; /* Tingkatkan padding agar konten tidak terlalu mepet */
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin: 10px;
+  /* Tetapkan lebar kartu agar bisa berjejer */
+  width: 250px;
+  /* Flexbox menengahkan secara horizontal di dalam card */
+  align-items: center;
+  text-align: center;
+}
+
+.card h2 {
+  /* Hapus margin default pada H2 agar tidak menambah spasi berlebih di dalam Flexbox */
+  margin-top: 5px;
+  margin-bottom: 5px;
+  /* Memberi warna berbeda agar lebih menonjol */
+  color: #333;
+  font-size: 1.2em; /* Sedikit lebih besar dari teks biasa */
+}
+
+/* 6. Styling Gambar */
+.img {
+  height: 100px;
+  width: 100%; /* Agar gambar mengisi penuh lebar kartu */
+  object-fit: cover; /* Memastikan gambar tidak terdistorsi saat di-crop */
+  border-radius: 5px 5px 0 0; /* Membuat sudut atas gambar melengkung */
+}
+
+/* Styling Link di dalam button */
+button a {
+  color: inherit; /* Mewarisi warna teks (putih) dari button */
+  text-decoration: none; /* Hapus garis bawah pada link */
+}
